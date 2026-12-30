@@ -123,13 +123,9 @@ KeyStoreServiceReturnCode updateParamsForAttestation(uid_t callingUid, Authoriza
 
     auto asn1_attestation_id_result = security::gather_attestation_application_id(callingUid);
     if (!asn1_attestation_id_result.isOk()) {
-        if (asn1_attestation_id_result.status() == KM_ERROR_UNIMPLEMENTED) {
-            return KeyStoreServiceReturnCode(KM_ERROR_UNIMPLEMENTED);
-        } else {
-            ALOGE("failed to gather attestation_id");
-            // Couldn't get attestation ID; just use an empty one rather than failing.
-            asn1_attestation_id_result = std::vector<uint8_t>();
-        }
+        ALOGE("failed to gather attestation_id");
+        // Couldn't get attestation ID; just use an empty one rather than failing.
+        asn1_attestation_id_result = std::vector<uint8_t>();
     }
     std::vector<uint8_t>& asn1_attestation_id = asn1_attestation_id_result;
 
